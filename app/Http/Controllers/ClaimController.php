@@ -13,18 +13,32 @@ class ClaimController extends Controller
     {
         $userId = Auth::id();
 
+        // Klaim masuk (sebagai pemilik buku) yang masih menunggu
         $incomingClaims = Claim::whereHas('book', function ($q) use ($userId) {
             $q->where('user_id', $userId);
         })->where('status', 'Menunggu')->with(['user', 'book'])->latest()->get();
 
-        $myClaims = Claim::where('user_id', $userId)->with(['user', 'book'])->latest()->get();
+        // Klaim yang saya ajukan dan masih menunggu diproses
+        $myClaims = Claim::where('user_id', $userId)
+            ->where('status', 'Menunggu')
+            ->with(['user', 'book'])
+            ->latest()
+            ->get();
 
-        $completedClaims = Claim::whereHas('book', function ($q) use ($userId) {
-            $q->where('user_id', $userId);
-        })->where('status', 'Disetujui')->with(['user', 'book'])->latest()->get();
+        // Riwayat selesai (Disetujui / Ditolak), baik sebagai pemilik buku maupun pengaju klaim
+        $completedClaims = Claim::where(function ($q) use ($userId) {
+            $q->where('user_id', $userId)
+              ->orWhereHas('book', function ($b) use ($userId) {
+                  $b->where('user_id', $userId);
+              });
+        })->whereIn('status', ['Disetujui', 'Ditolak'])
+          ->with(['user', 'book'])
+          ->latest()
+          ->get();
 
         return view('claims.index', compact('incomingClaims', 'myClaims', 'completedClaims'));
     }
+
 
     public function store(Request $request)
     {
