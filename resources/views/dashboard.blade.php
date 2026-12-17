@@ -8,25 +8,25 @@
 
     <div class="w-full px-4 sm:px-6 lg:px-10 py-8">
 
-        <div class="bg-gradient-to-r from-[#FDFBF7] via-[#F7F3EB] to-[#EAF4F9] rounded-3xl p-7 sm:p-9 lg:px-11 lg:py-10 mb-8 border border-slate-200/70 shadow-2xs">
+        <div class="bg-gradient-to-r from-[#156591] via-[#1D82B8] to-[#38A3D1] rounded-3xl p-7 sm:p-9 lg:px-11 lg:py-10 mb-8 shadow-sm">
             <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-8">
 
                 <div class="max-w-xl">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-slate-200/60 text-xs font-semibold text-[#1D82B8] mb-3">
-                        <span class="w-2 h-2 rounded-full bg-[#1D82B8]"></span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs font-semibold text-white mb-3">
+                        <span class="w-2 h-2 rounded-full bg-white"></span>
                         <span>Platform Berbagi Buku Pelajaran & Kuliah</span>
                     </div>
-                    <h1 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold text-slate-900 leading-[1.2] tracking-tight">
+                    <h1 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold text-white leading-[1.2] tracking-tight">
                         Halo, {{ explode(' ', trim(Auth::user()->name))[0] }}!<br>
                         Mari Berbagi Jendela Dunia
                     </h1>
-                    <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                    <p class="mt-3 text-sky-50/90 text-sm sm:text-base leading-relaxed">
                         Posting buku pelajaran atau kuliah yang sudah tidak terpakai, atau ajukan klaim buku yang sedang kamu butuhkan.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 xl:min-w-[480px]">
-                    <div class="bg-white/90 backdrop-blur-md border border-white rounded-2xl p-4 flex items-center gap-3.5 shadow-2xs">
+                    <div class="bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl p-4 flex items-center gap-3.5 shadow-sm">
                         <div class="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -38,7 +38,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-white/90 backdrop-blur-md border border-white rounded-2xl p-4 flex items-center gap-3.5 shadow-2xs">
+                    <div class="bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl p-4 flex items-center gap-3.5 shadow-sm">
                         <div class="w-11 h-11 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
@@ -50,7 +50,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-white/90 backdrop-blur-md border border-white rounded-2xl p-4 flex items-center gap-3.5 shadow-2xs">
+                    <div class="bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl p-4 flex items-center gap-3.5 shadow-sm">
                         <div class="w-11 h-11 rounded-xl bg-sky-50 flex items-center justify-center text-[#1D82B8] shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
