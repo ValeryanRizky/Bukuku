@@ -134,6 +134,16 @@
                                     </span>
                                 @endif
                             </div>
+
+                            @if($book->status == 'Sudah Diambil' && $book->approvedClaim && $book->approvedClaim->user)
+                                <p class="text-xs text-slate-600 mb-2 flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5 text-[#1D82B8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                    </svg>
+                                    <span>Diambil oleh: <strong class="text-slate-900">{{ $book->approvedClaim->user->name }}</strong></span>
+                                </p>
+                            @endif
+
                             <p class="text-xs text-slate-500 mt-auto">{{ $book->category }} • Kondisi {{ $book->condition }}</p>
                         </div>
                     </div>

@@ -23,4 +23,9 @@ class Book extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function approvedClaim()
+    {
+        return $this->hasOne(Claim::class)->where('status', 'Disetujui');
+    }
 }
