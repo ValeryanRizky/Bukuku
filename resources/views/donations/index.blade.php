@@ -4,17 +4,17 @@
     <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-8 lg:py-12">
 
         <div
-            class="bg-gradient-to-br from-[#FDFBF7] to-[#F4F9FC] rounded-[2rem] p-8 lg:p-10 mb-8 border border-slate-200/60 shadow-sm">
+            class="bg-gradient-to-r from-[#156591] via-[#1D82B8] to-[#38A3D1] rounded-[2rem] p-8 lg:p-10 mb-8 shadow-sm">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
                 <div>
-                    <p class="text-sm font-semibold text-slate-500 mb-1 tracking-wide">Donatur Buku Pelajaran & Kuliah</p>
-                    <h1 class="text-3xl lg:text-[2.5rem] font-extrabold text-slate-900 leading-tight tracking-tight">Donasi
+                    <p class="text-sm font-semibold text-sky-100 mb-1 tracking-wide">Donatur Buku Pelajaran & Kuliah</p>
+                    <h1 class="text-3xl lg:text-[2.5rem] font-extrabold text-white leading-tight tracking-tight">Donasi
                         Buku Saya</h1>
-                    <p class="text-slate-600 text-sm lg:text-base mt-2 max-w-2xl">Kelola koleksi buku pelajaran dan kuliah
+                    <p class="text-sky-50/90 text-sm lg:text-base mt-2 max-w-2xl">Kelola koleksi buku pelajaran dan kuliah
                         yang kamu bagikan ke sesama pelajar.</p>
                 </div>
                 <button type="button" onclick="openPostModal()"
-                    class="bg-[#1D82B8] hover:bg-[#156591] text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition shadow-md flex items-center gap-2 whitespace-nowrap">
+                    class="bg-white hover:bg-sky-50 text-[#156591] font-semibold text-sm px-6 py-3.5 rounded-xl transition shadow-md flex items-center gap-2 whitespace-nowrap cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                     </svg>
@@ -22,45 +22,45 @@
                 </button>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-8 pt-6 border-t border-slate-200/80">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-8 pt-6 border-t border-white/20">
                 <div class="flex items-center gap-4">
                     <div
-                        class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-[#1D82B8] shadow-sm border border-slate-100">
+                        class="w-14 h-14 rounded-2xl bg-white/95 flex items-center justify-center text-[#1D82B8] shadow-sm border border-white/60">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                         </svg>
                     </div>
                     <div>
-                        <div class="text-2xl lg:text-3xl font-extrabold text-slate-900">{{ $allMyBooks->count() }}</div>
-                        <div class="text-xs lg:text-sm text-slate-500 font-medium mt-1">Total Buku Diposting</div>
+                        <div class="text-2xl lg:text-3xl font-extrabold text-white">{{ $allMyBooks->count() }}</div>
+                        <div class="text-xs lg:text-sm text-sky-100 font-medium mt-1">Total Buku Diposting</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
                     <div
-                        class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-green-600 shadow-sm border border-slate-100">
+                        class="w-14 h-14 rounded-2xl bg-white/95 flex items-center justify-center text-green-600 shadow-sm border border-white/60">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                         </svg>
                     </div>
                     <div>
-                        <div class="text-2xl lg:text-3xl font-extrabold text-slate-900">
+                        <div class="text-2xl lg:text-3xl font-extrabold text-white">
                             {{ $allMyBooks->where('status', 'Tersedia')->count() }}
                         </div>
-                        <div class="text-xs lg:text-sm text-slate-500 font-medium mt-1">Status Tersedia</div>
+                        <div class="text-xs lg:text-sm text-sky-100 font-medium mt-1">Status Tersedia</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
                     <div
-                        class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-slate-500 shadow-sm border border-slate-100">
+                        class="w-14 h-14 rounded-2xl bg-white/95 flex items-center justify-center text-slate-600 shadow-sm border border-white/60">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
                     </div>
                     <div>
-                        <div class="text-2xl lg:text-3xl font-extrabold text-slate-900">01</div>
-                        <div class="text-xs lg:text-sm text-slate-500 font-medium mt-1">Sudah Tersalurkan</div>
+                        <div class="text-2xl lg:text-3xl font-extrabold text-white">01</div>
+                        <div class="text-xs lg:text-sm text-sky-100 font-medium mt-1">Sudah Tersalurkan</div>
                     </div>
                 </div>
             </div>

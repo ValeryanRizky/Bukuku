@@ -4,22 +4,22 @@
     <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-8 lg:py-12">
 
         <div
-            class="bg-gradient-to-br from-[#FDFBF7] to-[#F0F7FA] rounded-[2rem] p-8 lg:p-10 mb-8 border border-slate-200/60 shadow-sm flex flex-col xl:flex-row justify-between items-start xl:items-center gap-8">
+            class="bg-gradient-to-r from-[#156591] via-[#1D82B8] to-[#38A3D1] rounded-[2rem] p-8 lg:p-10 mb-8 shadow-sm flex flex-col xl:flex-row justify-between items-start xl:items-center gap-8">
 
             <div>
                 <span
-                    class="inline-block bg-white/80 border border-slate-200 text-slate-600 text-[11px] font-bold px-3 py-1 rounded-full mb-4 shadow-sm">
+                    class="inline-block bg-white/15 backdrop-blur-sm border border-white/25 text-white text-[11px] font-bold px-3 py-1 rounded-full mb-4">
                     MANAJEMEN KLAIM & DONASI
                 </span>
-                <h1 class="text-3xl lg:text-[2.5rem] font-extrabold text-slate-900 leading-tight tracking-tight mb-2">
+                <h1 class="text-3xl lg:text-[2.5rem] font-extrabold text-white leading-tight tracking-tight mb-2">
                     Permintaan Klaim Buku</h1>
-                <p class="text-slate-600 text-sm lg:text-base max-w-2xl">Kelola dan setujui permintaan buku dari pelajar &
+                <p class="text-sky-50/90 text-sm lg:text-base max-w-2xl">Kelola dan setujui permintaan buku dari pelajar &
                     mahasiswa yang membutuhkan, serta pantau status serah terima.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full xl:w-auto shrink-0">
                 <div
-                    class="bg-white/90 backdrop-blur-sm border border-slate-200 rounded-2xl p-4 flex flex-col justify-between shadow-sm min-w-[160px]">
+                    class="bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl p-4 flex flex-col justify-between shadow-sm min-w-[160px]">
                     <div class="flex items-center justify-between mb-3">
                         <div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center text-orange-500">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -37,7 +37,7 @@
                 </div>
 
                 <div
-                    class="bg-white/90 backdrop-blur-sm border border-slate-200 rounded-2xl p-4 flex flex-col justify-between shadow-sm min-w-[160px]">
+                    class="bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl p-4 flex flex-col justify-between shadow-sm min-w-[160px]">
                     <div class="flex items-center justify-between mb-3">
                         <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-500">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -55,7 +55,7 @@
                 </div>
 
                 <div
-                    class="bg-white/90 backdrop-blur-sm border border-slate-200 rounded-2xl p-4 flex flex-col justify-between shadow-sm min-w-[160px]">
+                    class="bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl p-4 flex flex-col justify-between shadow-sm min-w-[160px]">
                     <div class="flex items-center justify-between mb-3">
                         <div class="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center text-green-500">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
