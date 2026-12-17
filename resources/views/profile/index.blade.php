@@ -6,7 +6,7 @@
         <!-- Header Halaman -->
         <div class="mb-8">
             <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Profil Pengguna</h1>
-            <p class="text-slate-500 text-sm mt-1">Kelola informasi pribadi, institusi, dan akun DonasiBuku.id milikmu.</p>
+            <p class="text-slate-500 text-sm mt-1">Kelola informasi pribadi, institusi, dan akun Bukuku milikmu.</p>
         </div>
 
         <!-- Alert Notifikasi Sukses (Desain Baru) -->

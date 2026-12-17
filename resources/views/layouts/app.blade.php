@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - BukuKu.id</title>
+    <title>Dashboard - Bukuku</title>
     <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -30,7 +30,7 @@
                         <path d="M12 7c-1.5-2-4-2-4 0 0 1.5 4 4 4 4s4-2.5 4-4c0-2-2.5-2-4 0z" fill="#1D82B8"
                             stroke="none" />
                     </svg>
-                    <span class="hidden sm:block tracking-tight">BukuKu.id</span>
+                    <span class="hidden sm:block tracking-tight">Bukuku</span>
                 </a>
             </div>
 
