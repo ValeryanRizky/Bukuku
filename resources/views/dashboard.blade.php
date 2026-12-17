@@ -134,9 +134,9 @@
                     
                     @forelse($books as $book)
                     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md hover:border-slate-300/80 transition duration-200 flex flex-col overflow-hidden group">
-                        <div class="relative h-48 bg-slate-100 overflow-hidden p-2.5">
+                        <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden p-2.5 flex items-center justify-center">
                             @if($book->cover_image)
-                                <img src="{{ asset('storage/' . $book->cover_image) }}" alt="{{ $book->title }}" class="w-full h-full object-cover rounded-xl transform group-hover:scale-105 transition duration-500">
+                                <img src="{{ asset('storage/' . $book->cover_image) }}" alt="{{ $book->title }}" class="w-full h-full object-contain rounded-xl transform group-hover:scale-105 transition duration-500">
                             @else
                                 <div class="w-full h-full bg-slate-200 rounded-xl flex items-center justify-center text-slate-400">
                                     <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>

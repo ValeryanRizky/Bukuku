@@ -207,7 +207,7 @@
         </div>
 
         <div class="mt-12 text-center text-sm text-slate-400 pb-4">
-            © 2026 DonasiBuku.id - Platform Donasi Buku Terbesar di Indonesia - Semua Hak Dilindungi.
+            © 2026 Bukuku - Platform Donasi Buku Terbesar di Indonesia - Semua Hak Dilindungi.
         </div>
     </div>
 @endsection
