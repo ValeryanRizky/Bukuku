@@ -221,6 +221,18 @@
                                 </button>
                             </form>
                         @endif
+                        @if($claim->status == 'Menunggu' && $claim->user_id == Auth::id())
+                            <form action="{{ route('claims.destroy', $claim->id) }}" method="POST" class="w-full"
+                                onsubmit="return confirm('Yakin ingin membatalkan permintaan klaim ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                    class="w-full bg-white border border-red-200 text-red-600 hover:bg-red-50 text-sm font-semibold py-2.5 rounded-xl transition shadow-sm whitespace-nowrap cursor-pointer">
+                                    Batalkan Request
+                                </button>
+                            </form>
+                        @endif
+
 
                         <a href="https://wa.me/{{ $claim->user->phone }}" target="_blank"
                             class="w-full bg-[#25D366] hover:bg-[#20BD5A] text-white text-sm font-semibold py-2.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2 whitespace-nowrap">

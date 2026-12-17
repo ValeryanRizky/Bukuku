@@ -130,54 +130,69 @@
                     </form>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Grid Diperbanyak: 2 (mobile), 3 (sm), 4 (md/lg), 5 (xl), 6 (2xl) -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3.5">
                     
                     @forelse($books as $book)
-                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md hover:border-slate-300/80 transition duration-200 flex flex-col overflow-hidden group">
-                        <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden p-2.5 flex items-center justify-center">
+                    <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs hover:shadow-md hover:border-slate-300/80 transition duration-200 flex flex-col overflow-hidden group">
+                        <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden p-1.5 flex items-center justify-center">
                             @if($book->cover_image)
-                                <img src="{{ asset('storage/' . $book->cover_image) }}" alt="{{ $book->title }}" class="w-full h-full object-contain rounded-xl transform group-hover:scale-105 transition duration-500">
+                                <img src="{{ asset('storage/' . $book->cover_image) }}" alt="{{ $book->title }}" class="w-full h-full object-contain rounded-lg transform group-hover:scale-105 transition duration-500">
                             @else
-                                <div class="w-full h-full bg-slate-200 rounded-xl flex items-center justify-center text-slate-400">
-                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                <div class="w-full h-full bg-slate-200 rounded-lg flex items-center justify-center text-slate-400">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                                 </div>
                             @endif
                             
-                            <span class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm text-[#1D82B8] text-[10px] font-bold px-2.5 py-1 rounded-lg shadow-2xs">{{ $book->level }}</span>
+                            <span class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-sm text-[#1D82B8] text-[9px] font-bold px-2 py-0.5 rounded-md shadow-2xs">{{ $book->level }}</span>
                             
                             @if($book->status == 'Tersedia')
-                                <span class="absolute top-4 right-4 bg-emerald-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg shadow-2xs">Tersedia</span>
+                                <span class="absolute top-2.5 right-2.5 bg-emerald-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-md shadow-2xs">Tersedia</span>
                             @else
-                                <span class="absolute top-4 right-4 bg-slate-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg shadow-2xs">Diambil</span>
+                                <span class="absolute top-2.5 right-2.5 bg-slate-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-md shadow-2xs">Diambil</span>
                             @endif
                         </div>
-                        <div class="p-4 flex-grow flex flex-col">
-                            <h3 class="text-sm font-bold text-slate-900 leading-snug mb-1 line-clamp-2">{{ $book->title }}</h3>
-                            <p class="text-xs text-slate-500 mb-3">{{ $book->category }} • Kondisi {{ $book->condition }}</p>
-                            <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center gap-2 text-[11px] text-slate-500">
-                                <span class="w-5 h-5 rounded-full bg-sky-100 text-[#1D82B8] font-bold text-[10px] flex items-center justify-center shrink-0">
+                        <div class="p-3 flex-grow flex flex-col">
+                            <h3 class="text-xs font-bold text-slate-900 leading-snug mb-1 line-clamp-2">{{ $book->title }}</h3>
+                            <p class="text-[11px] text-slate-500 mb-2 truncate">{{ $book->category }} • {{ $book->condition }}</p>
+                            <div class="mt-auto pt-2 border-t border-slate-100 flex items-center gap-1.5 text-[10px] text-slate-500">
+                                <span class="w-4 h-4 rounded-full bg-sky-100 text-[#1D82B8] font-bold text-[9px] flex items-center justify-center shrink-0">
                                     {{ strtoupper(substr($book->user->name, 0, 2)) }}
                                 </span>
                                 <span class="truncate">{{ explode(' ', trim($book->user->name))[0] }} • {{ $book->user->city ?? 'Lokasi tidak diketahui' }}</span>
                             </div>
                         </div>
-                        <div class="px-4 pb-4 flex gap-2">
+                        <div class="px-3 pb-3 flex gap-1.5">
                             @if($book->status == 'Tersedia')
                                 @if(Auth::id() !== $book->user_id)
-                                    <button type="button" onclick="openClaimModal({{ $book->id }}, '{{ addslashes($book->title) }}', '{{ $book->level }}', '{{ $book->category }}', '{{ $book->cover_image }}')" class="flex-1 bg-[#1D82B8] hover:bg-[#156591] text-white text-xs font-semibold py-2.5 rounded-xl transition cursor-pointer">
-                                        Ajukan Klaim
-                                    </button>
-                                    <button type="button" class="px-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-[#1D82B8] rounded-xl transition cursor-pointer" title="Hubungi Pemilik">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-                                    </button>
+                                    @php
+                                        $alreadyClaimed = \App\Models\Claim::where('book_id', $book->id)
+                                            ->where('user_id', Auth::id())
+                                            ->whereIn('status', ['Menunggu', 'Disetujui'])
+                                            ->exists();
+                                    @endphp
+
+                                    @if($alreadyClaimed)
+                                        <button type="button" disabled
+                                            class="w-full bg-slate-200 text-slate-500 text-[11px] font-semibold py-2 rounded-lg cursor-not-allowed">
+                                            Sudah Diklaim
+                                        </button>
+                                    @else
+                                        <button type="button" onclick="openClaimModal({{ $book->id }}, '{{ addslashes($book->title) }}', '{{ $book->level }}', '{{ $book->category }}', '{{ $book->cover_image }}')" class="flex-1 bg-[#1D82B8] hover:bg-[#156591] text-white text-[11px] font-semibold py-2 rounded-lg transition cursor-pointer">
+                                            Ajukan Klaim
+                                        </button>
+                                        <button type="button" class="px-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-[#1D82B8] rounded-lg transition cursor-pointer" title="Hubungi Pemilik">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                                        </button>
+                                    @endif
                                 @else
-                                    <div class="w-full bg-slate-50 border border-slate-200 text-slate-500 text-xs font-semibold py-2.5 rounded-xl text-center flex items-center justify-center gap-1.5 cursor-default">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-                                        Buku Milik Anda
+                                    <div class="w-full bg-slate-50 border border-slate-200 text-slate-500 text-[11px] font-semibold py-2 rounded-lg text-center flex items-center justify-center gap-1 cursor-default">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                                        Milik Anda
                                     </div>
                                 @endif
                             @else
-                                <button type="button" disabled class="w-full bg-slate-100 text-slate-400 text-xs font-semibold py-2.5 rounded-xl cursor-not-allowed">
+                                <button type="button" disabled class="w-full bg-slate-100 text-slate-400 text-[11px] font-semibold py-2 rounded-lg cursor-not-allowed">
                                     Sudah Diambil
                                 </button>
                             @endif

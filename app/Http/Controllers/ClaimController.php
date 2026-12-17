@@ -99,4 +99,20 @@ class ClaimController extends Controller
 
         return back()->with('success', 'Buku berhasil dikembalikan dan kini tersedia kembali!');
     }
+
+    public function destroy(Claim $claim)
+    {
+        if ($claim->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        if ($claim->status !== 'Menunggu') {
+            return back()->with('error', 'Hanya permintaan yang masih menunggu yang bisa dibatalkan.');
+        }
+
+        $claim->delete();
+
+        return back()->with('success', 'Permintaan klaim berhasil dibatalkan.');
+    }
+
 }

@@ -45,4 +45,5 @@ Route::middleware('auth')->group(function () {
     Route::put('/claims/{claim}/reject', [ClaimController::class, 'reject'])->name('claims.reject');
     Route::put('/claims/{claim}/return', [ClaimController::class, 'returnBook'])->name('claims.return');
     Route::get('/donation-boxes/nearest', [DonationBoxController::class, 'getNearest'])->name('donation-boxes.nearest');
+    Route::delete('/claims/{claim}', [ClaimController::class, 'destroy'])->name('claims.destroy');
 });
