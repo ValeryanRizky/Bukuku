@@ -23,15 +23,11 @@ class ClaimController extends Controller
             ->latest()
             ->get();
 
-        $completedClaims = Claim::where(function ($q) use ($userId) {
-            $q->where('user_id', $userId)
-              ->orWhereHas('book', function ($b) use ($userId) {
-                  $b->where('user_id', $userId);
-              });
-        })->whereIn('status', ['Disetujui', 'Ditolak', 'Dikembalikan'])
-          ->with(['user', 'book'])
-          ->latest()
-          ->get();
+        $completedClaims = Claim::where('user_id', $userId)
+            ->whereIn('status', ['Disetujui', 'Ditolak', 'Dikembalikan'])
+            ->with(['user', 'book'])
+            ->latest()
+            ->get();
 
         return view('claims.index', compact('incomingClaims', 'myClaims', 'completedClaims'));
     }
@@ -85,8 +81,8 @@ class ClaimController extends Controller
 
     public function returnBook(Claim $claim)
     {
-        // Hanya peminjam atau pemilik buku yang bisa menandai buku dikembalikan
-        if ($claim->user_id !== Auth::id() && $claim->book->user_id !== Auth::id()) {
+        // Hanya peminjam yang bisa menandai buku dikembalikan
+        if ($claim->user_id !== Auth::id()) {
             abort(403);
         }
 
@@ -114,5 +110,4 @@ class ClaimController extends Controller
 
         return back()->with('success', 'Permintaan klaim berhasil dibatalkan.');
     }
-
 }

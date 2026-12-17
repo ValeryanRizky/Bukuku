@@ -196,7 +196,7 @@
                             </form>
                         @endif
 
-                        @if($claim->status == 'Disetujui' && ($claim->user_id == Auth::id() || $claim->book->user_id == Auth::id()))
+                        @if($claim->status == 'Disetujui' && $claim->user_id == Auth::id())
                             <form action="{{ route('claims.return', $claim->id) }}" method="POST" class="w-full"
                                 onsubmit="return confirm('Yakin ingin menandai buku ini sudah dikembalikan?')">
                                 @csrf
