@@ -13,32 +13,28 @@ class ClaimController extends Controller
     {
         $userId = Auth::id();
 
-        // Klaim masuk (sebagai pemilik buku) yang masih menunggu
         $incomingClaims = Claim::whereHas('book', function ($q) use ($userId) {
             $q->where('user_id', $userId);
         })->where('status', 'Menunggu')->with(['user', 'book'])->latest()->get();
 
-        // Klaim yang saya ajukan dan masih menunggu diproses
         $myClaims = Claim::where('user_id', $userId)
             ->where('status', 'Menunggu')
             ->with(['user', 'book'])
             ->latest()
             ->get();
 
-        // Riwayat selesai (Disetujui / Ditolak), baik sebagai pemilik buku maupun pengaju klaim
         $completedClaims = Claim::where(function ($q) use ($userId) {
             $q->where('user_id', $userId)
               ->orWhereHas('book', function ($b) use ($userId) {
                   $b->where('user_id', $userId);
               });
-        })->whereIn('status', ['Disetujui', 'Ditolak'])
+        })->whereIn('status', ['Disetujui', 'Ditolak', 'Dikembalikan'])
           ->with(['user', 'book'])
           ->latest()
           ->get();
 
         return view('claims.index', compact('incomingClaims', 'myClaims', 'completedClaims'));
     }
-
 
     public function store(Request $request)
     {
@@ -85,5 +81,22 @@ class ClaimController extends Controller
         $claim->update(['status' => 'Ditolak']);
 
         return back()->with('success', 'Permintaan klaim berhasil ditolak.');
+    }
+
+    public function returnBook(Claim $claim)
+    {
+        // Hanya peminjam atau pemilik buku yang bisa menandai buku dikembalikan
+        if ($claim->user_id !== Auth::id() && $claim->book->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        if ($claim->status !== 'Disetujui') {
+            return back()->with('error', 'Hanya buku yang sudah disetujui/dipinjam yang bisa dikembalikan.');
+        }
+
+        $claim->update(['status' => 'Dikembalikan']);
+        $claim->book->update(['status' => 'Tersedia']);
+
+        return back()->with('success', 'Buku berhasil dikembalikan dan kini tersedia kembali!');
     }
 }

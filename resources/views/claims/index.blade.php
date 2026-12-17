@@ -146,10 +146,27 @@
                                 <span
                                     class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded">{{ $claim->book->level }}
                                     - {{ $claim->book->category }}</span>
-                                <span
-                                    class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> {{ $claim->status }}
-                                </span>
+                                @if($claim->status == 'Menunggu')
+                                    <span
+                                        class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> {{ $claim->status }}
+                                    </span>
+                                @elseif($claim->status == 'Disetujui')
+                                    <span
+                                        class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> {{ $claim->status }}
+                                    </span>
+                                @elseif($claim->status == 'Dikembalikan')
+                                    <span
+                                        class="bg-sky-100 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span> {{ $claim->status }}
+                                    </span>
+                                @else
+                                    <span
+                                        class="bg-red-100 text-red-700 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> {{ $claim->status }}
+                                    </span>
+                                @endif
                             </div>
 
                             <div class="bg-[#FFFBF2] border border-amber-100 rounded-lg p-3.5 mb-2">
@@ -174,7 +191,7 @@
                                 @csrf
                                 @method('PUT')
                                 <button type="submit"
-                                    class="w-full bg-[#1D82B8] hover:bg-[#156591] text-white text-sm font-semibold py-2.5 rounded-xl transition shadow-sm whitespace-nowrap">
+                                    class="w-full bg-[#1D82B8] hover:bg-[#156591] text-white text-sm font-semibold py-2.5 rounded-xl transition shadow-sm whitespace-nowrap cursor-pointer">
                                     Setujui Klaim
                                 </button>
                             </form>
@@ -182,8 +199,25 @@
                                 @csrf
                                 @method('PUT')
                                 <button type="submit"
-                                    class="w-full bg-white border border-red-200 text-red-600 hover:bg-red-50 text-sm font-semibold py-2.5 rounded-xl transition shadow-sm whitespace-nowrap">
+                                    class="w-full bg-white border border-red-200 text-red-600 hover:bg-red-50 text-sm font-semibold py-2.5 rounded-xl transition shadow-sm whitespace-nowrap cursor-pointer">
                                     Tolak Permintaan
+                                </button>
+                            </form>
+                        @endif
+
+                        @if($claim->status == 'Disetujui' && ($claim->user_id == Auth::id() || $claim->book->user_id == Auth::id()))
+                            <form action="{{ route('claims.return', $claim->id) }}" method="POST" class="w-full"
+                                onsubmit="return confirm('Yakin ingin menandai buku ini sudah dikembalikan?')">
+                                @csrf
+                                @method('PUT')
+                                <button type="submit"
+                                    class="w-full bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold py-2.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+                                    </svg>
+                                    Kembalikan Buku
                                 </button>
                             </form>
                         @endif
