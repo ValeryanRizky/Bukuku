@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk ke Akun Anda - Bukuku.id</title>
+    <title>Masuk ke Akun Anda - Bukuku</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -35,7 +35,7 @@
                     <path d="M12 7c-1.5-2-4-2-4 0 0 1.5 4 4 4 4s4-2.5 4-4c0-2-2.5-2-4 0z" fill="#1D82B8"
                         stroke="none" />
                 </svg>
-                <span>Bukuku.id</span>
+                <span>Bukuku</span>
             </a>
 
             <!-- Teks Utama -->
@@ -122,11 +122,11 @@
 
     <!-- KANAN: Area Form Login -->
     <div
-        class="md:w-1/2 md:h-full flex flex-col justify-between p-6 sm:p-8 lg:px-14 lg:py-8 md:overflow-hidden relative bg-white md:bg-transparent">
+        class="md:w-1/2 md:h-full flex flex-col justify-between p-6 sm:p-8 lg:px-14 lg:py-8 md:overflow-hidden relative bg-gradient-to-r from-[#156591] via-[#1D82B8] to-[#38A3D1]">
 
         <!-- Card Login -->
         <div
-            class="w-full max-w-[480px] mx-auto my-auto bg-white rounded-[2rem] border border-slate-200/70 shadow-[0_20px_50px_rgba(15,23,42,0.06)] p-7 sm:p-9 lg:p-10">
+            class="w-full max-w-[480px] mx-auto my-auto bg-white rounded-[2rem] border border-white/60 shadow-[0_20px_50px_rgba(15,23,42,0.18)] p-7 sm:p-9 lg:p-10">
             <div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Masuk ke Akun Anda</h2>
                 <p class="mt-2 text-sm text-slate-500 leading-relaxed">
@@ -178,7 +178,6 @@
                                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                             </svg>
                         </span>
-                        <!-- value="{{ old('email') }}" agar email tidak hilang jika error -->
                         <input type="text" name="email" value="{{ old('email') }}" placeholder="contoh@email.com"
                             required
                             class="w-full pl-12 pr-4 py-3.5 text-sm bg-slate-50/70 border border-slate-200 rounded-xl placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#1D82B8] focus:ring-4 focus:ring-[#1D82B8]/10 transition">
@@ -240,8 +239,8 @@
 
         <!-- Footer Copyright -->
         <div class="w-full text-center pt-2">
-            <p class="text-xs text-slate-400">
-                © 2026 DonasiBuku.id. Semua Hak Dilindungi.
+            <p class="text-xs text-sky-100/80">
+                © 2026 Bukuku. Semua Hak Dilindungi.
             </p>
         </div>
     </div>
