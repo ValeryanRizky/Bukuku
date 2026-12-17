@@ -162,7 +162,7 @@
                                 <span class="truncate">{{ explode(' ', trim($book->user->name))[0] }} • {{ $book->user->city ?? 'Lokasi tidak diketahui' }}</span>
                             </div>
                         </div>
-                        <div class="px-3 pb-3 flex gap-1.5">
+                        <div class="px-3 pb-3">
                             @if($book->status == 'Tersedia')
                                 @if(Auth::id() !== $book->user_id)
                                     @php
@@ -174,25 +174,22 @@
 
                                     @if($alreadyClaimed)
                                         <button type="button" disabled
-                                            class="w-full bg-slate-200 text-slate-500 text-[11px] font-semibold py-2 rounded-lg cursor-not-allowed">
+                                            class="w-full bg-slate-200 text-slate-500 text-[13px] font-semibold py-2 rounded-lg cursor-not-allowed">
                                             Sudah Diklaim
                                         </button>
                                     @else
-                                        <button type="button" onclick="openClaimModal({{ $book->id }}, '{{ addslashes($book->title) }}', '{{ $book->level }}', '{{ $book->category }}', '{{ $book->cover_image }}')" class="flex-1 bg-[#1D82B8] hover:bg-[#156591] text-white text-[11px] font-semibold py-2 rounded-lg transition cursor-pointer">
+                                        <button type="button" onclick="openClaimModal({{ $book->id }}, '{{ addslashes($book->title) }}', '{{ $book->level }}', '{{ $book->category }}', '{{ $book->cover_image }}')" class="w-full bg-[#1D82B8] hover:bg-[#156591] text-white text-[13px] font-semibold py-2 rounded-lg transition cursor-pointer">
                                             Ajukan Klaim
-                                        </button>
-                                        <button type="button" class="px-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-[#1D82B8] rounded-lg transition cursor-pointer" title="Hubungi Pemilik">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                                         </button>
                                     @endif
                                 @else
-                                    <div class="w-full bg-slate-50 border border-slate-200 text-slate-500 text-[11px] font-semibold py-2 rounded-lg text-center flex items-center justify-center gap-1 cursor-default">
-                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                                    <div class="w-full bg-slate-50 border border-slate-200 text-slate-500 text-[13px] font-semibold py-2 rounded-lg text-center flex items-center justify-center gap-1.5 cursor-default">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                                         Milik Anda
                                     </div>
                                 @endif
                             @else
-                                <button type="button" disabled class="w-full bg-slate-100 text-slate-400 text-[11px] font-semibold py-2 rounded-lg cursor-not-allowed">
+                                <button type="button" disabled class="w-full bg-slate-100 text-slate-400 text-[13px] font-semibold py-2 rounded-lg cursor-not-allowed">
                                     Sudah Diambil
                                 </button>
                             @endif

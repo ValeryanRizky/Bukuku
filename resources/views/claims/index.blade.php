@@ -18,58 +18,49 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full xl:w-auto shrink-0">
+                <!-- Card 1: Butuh Persetujuan (Gradient Orange) -->
                 <div
-                    class="bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl p-4 flex flex-col justify-between shadow-sm min-w-[160px]">
+                    class="bg-gradient-to-br from-orange-400 to-amber-500 border border-white/30 rounded-2xl p-4 flex flex-col justify-between shadow-md min-w-[160px] text-white">
                     <div class="flex items-center justify-between mb-3">
-                        <div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center text-orange-500">
+                        <div class="w-8 h-8 rounded-lg bg-white/25 backdrop-blur-sm flex items-center justify-center text-white">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                         </div>
-                        <span
-                            class="text-2xl font-extrabold text-slate-900">{{ str_pad($incomingClaims->count(), 2, '0', STR_PAD_LEFT) }}</span>
+                        <span class="text-2xl font-extrabold text-white">{{ $incomingClaims->count() }}</span>
                     </div>
-                    <div>
-                        <div class="text-sm font-bold text-slate-800">Klaim Menunggu</div>
-                        <div class="text-[11px] text-orange-600 font-semibold mt-0.5">Butuh Persetujuan</div>
-                    </div>
+                    <div class="text-sm font-bold text-white">Butuh Persetujuan</div>
                 </div>
 
+                <!-- Card 2: Diproses (Gradient Biru) -->
                 <div
-                    class="bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl p-4 flex flex-col justify-between shadow-sm min-w-[160px]">
+                    class="bg-gradient-to-br from-sky-500 to-blue-600 border border-white/30 rounded-2xl p-4 flex flex-col justify-between shadow-md min-w-[160px] text-white">
                     <div class="flex items-center justify-between mb-3">
-                        <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-500">
+                        <div class="w-8 h-8 rounded-lg bg-white/25 backdrop-blur-sm flex items-center justify-center text-white">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
                         </div>
-                        <span
-                            class="text-2xl font-extrabold text-slate-900">{{ str_pad($myClaims->count(), 2, '0', STR_PAD_LEFT) }}</span>
+                        <span class="text-2xl font-extrabold text-white">{{ $myClaims->count() }}</span>
                     </div>
-                    <div>
-                        <div class="text-sm font-bold text-slate-800">Klaim Saya Ajukan</div>
-                        <div class="text-[11px] text-blue-600 font-semibold mt-0.5">Diproses</div>
-                    </div>
+                    <div class="text-sm font-bold text-white">Diproses</div>
                 </div>
 
+                <!-- Card 3: Tersalurkan (Gradient Hijau) -->
                 <div
-                    class="bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl p-4 flex flex-col justify-between shadow-sm min-w-[160px]">
+                    class="bg-gradient-to-br from-emerald-400 to-green-600 border border-white/30 rounded-2xl p-4 flex flex-col justify-between shadow-md min-w-[160px] text-white">
                     <div class="flex items-center justify-between mb-3">
-                        <div class="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center text-green-500">
+                        <div class="w-8 h-8 rounded-lg bg-white/25 backdrop-blur-sm flex items-center justify-center text-white">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
                             </svg>
                         </div>
-                        <span
-                            class="text-2xl font-extrabold text-slate-900">{{ str_pad($completedClaims->count(), 2, '0', STR_PAD_LEFT) }}</span>
+                        <span class="text-2xl font-extrabold text-white">{{ $completedClaims->count() }}</span>
                     </div>
-                    <div>
-                        <div class="text-sm font-bold text-slate-800">Serah Terima Selesai</div>
-                        <div class="text-[11px] text-green-600 font-semibold mt-0.5">Tersalurkan</div>
-                    </div>
+                    <div class="text-sm font-bold text-white">Tersalurkan</div>
                 </div>
             </div>
         </div>
@@ -221,6 +212,7 @@
                                 </button>
                             </form>
                         @endif
+
                         @if($claim->status == 'Menunggu' && $claim->user_id == Auth::id())
                             <form action="{{ route('claims.destroy', $claim->id) }}" method="POST" class="w-full"
                                 onsubmit="return confirm('Yakin ingin membatalkan permintaan klaim ini?')">
@@ -232,7 +224,6 @@
                                 </button>
                             </form>
                         @endif
-
 
                         <a href="https://wa.me/{{ $claim->user->phone }}" target="_blank"
                             class="w-full bg-[#25D366] hover:bg-[#20BD5A] text-white text-sm font-semibold py-2.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2 whitespace-nowrap">
